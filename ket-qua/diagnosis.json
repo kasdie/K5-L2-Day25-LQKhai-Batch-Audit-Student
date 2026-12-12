@@ -1,0 +1,81 @@
+{
+  "group": "LQK",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car, Cyclist, Pedestrian (cả lô)",
+      "fix": {
+        "dx": -0.35,
+        "dy": 0.35
+      },
+      "evidence": "batch_rule_shift: dịch chung tối ưu (−0,35; +0,35) m làm điểm LiDAR trong box tăng 29023→43681 (×1,505); Car (−0,35;+0,35) và Cyclist (−0,40;+0,35) cùng chiều; 5 lô khác (0;0) ×1,00. Soi 4 box vòng 2: 3 E7 chính cùng chiều. Sau sửa: dịch tối ưu (0;0), batch_report_sau_sua không cờ.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Không quy tắc nào vượt ngưỡng: Car tỉ lệ l/w/h 1,091/1,057/1,043 (không cả 3 > 1,08), đáy−đất Car −0,01 so với lô khác, dịch tối ưu (0;0), Cyclist ngược 0/3. Lô không có pp_score (bình thường theo README). Soi 4 box: 3 E3 nhẹ lẻ (Car rộng 2,12–2,20 m, Cyclist dài 1,45 m).",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Cyclist ngược > 135° so với Car gần nhất 7/17 = 0,41 (lô khác 0,23) — dưới ngưỡng 0,6, mẫu nhỏ; trục PCA Car lệch trung vị 10,3° (≤ 30°); đáy, kích thước, dịch tối ưu đều bình thường. Soi 4 box: 1 E1 nghi (s03f14:p17, chưa xác nhận camera), 1 E7 nhẹ lẻ.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size: median Car 3,54×1,49×1,27 m, tỉ lệ so với 5 lô khác 0,877/0,856/0,852; 0% Car trong Bảng 4.3 (lô khác 57%); Cyclist/Pedestrian bình thường. Soi 4 box vòng 2: 4 E3 chính. Sau sửa ×1,16 giữ đáy: tỉ lệ 1,015/0,993/0,988, 52,6% trong Bảng 4.3, cờ E3 49→2; batch_report_sau_sua không cờ. QC 3/9 E7 nhưng khác chiều nhau, dịch chung sau sửa (0;0) → lỗi lẻ.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Pedestrian đáy−đất +0,49 m (n=10) nhưng top_gap −0,19 bình thường → không phải box nổi; class < 8 box có ước lượng đất ổn định không đủ; Car/Cyclist đều trong ngưỡng. Soi 4 box: Cyclist s01f18:p7 đáy+0,96 nhưng đỉnh khớp (mặt đất bậc), 1 E3 nhẹ, 1 E1 nghi ở 45 m.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 4,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car, Cyclist, Pedestrian (cả lô)",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base: đáy−đất Car +0,518 (n=128), Cyclist +0,555 (n=59) so với lô khác +0,079/+0,116; top_gap Car −0,50 vs −0,10 cùng chiều; đáy tuyệt đối Car −1,23 so với tham chiếu −1,74. Soi 4 box vòng 2: 3 E2 chính. Sau sửa dz −0,45: đáy−đất Car +0,068, cờ E2 135→73; batch_report_sau_sua không cờ.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
